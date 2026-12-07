@@ -19,7 +19,7 @@ description: 统一工具管理器，维护本机工具名单，提供统一的�
   收窄，多个维度取交集
 - **MCP 服务**：作为 MCP Server 暴露给 AI 客户端。默认 stdio；传
   `--transport http` 时改为单实例常驻的 Streamable HTTP（`/mcp` + Bearer token，
-  默认只监听 `127.0.0.1:8766`，`/health` 免鉴权）。同一端口只能有一个实例；
+  默认只监听 `127.0.0.1:18778`，`/health` 免鉴权）。同一端口只能有一个实例；
   非回环地址需显式设 `AWAM_HTTP_ALLOW_REMOTE=1`
 - **暴露模式**：`EXPOSURE_MODE` 控制 `tools/list` 的切片与
   `initialize.instructions` 的能力清单——`lazy`（默认，19 个管理工具与能力路由工具，长尾走

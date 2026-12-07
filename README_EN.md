@@ -22,7 +22,7 @@ pip install -r requirements.txt
 ```bash
 cd src
 python server.py                  # stdio by default
-python server.py --transport http # single long-running HTTP instance (127.0.0.1:8766/mcp)
+python server.py --transport http # single long-running HTTP instance (127.0.0.1:18778/mcp)
 ```
 
 HTTP mode listens on the loopback address only by default and requires a Bearer token:
@@ -61,7 +61,7 @@ Streamable HTTP (field names vary by client):
 {
   "mcpServers": {
     "awam-tool-manager": {
-      "url": "http://127.0.0.1:8766/mcp",
+      "url": "http://127.0.0.1:18778/mcp",
       "headers": {
         "Authorization": "Bearer <http-token>"
       }
@@ -79,8 +79,11 @@ Streamable HTTP (field names vary by client):
 | `winget-mcp` | mcp | Official WinGet MCP: query/install/upgrade packages (installs are behind a destructive gate) |
 | `quicker` | launcher | Quicker launcher: list/search/run actions |
 | `utools` | launcher | uTools launcher: parses plugin asars to list features, wakes them via the `utools://` protocol (fire-and-forget) |
+| `steam` | launcher | Steam game platform: lists/searches installed games from the local library manifests, launches by appid |
+| `powertoys` | app | Microsoft PowerToys desktop enhancement suite (visible modules follow the local settings.json `enabled` section) |
+| `system-powershell` | app | The Windows-bundled PowerShell shell (minimal visible-and-launchable sample in the managed tool inventory) |
 
-More can be added later: Steam, npm, Scoop, WeGame, PowerToys, etc. Just add a JSON file following [Adding a tool](SKILL.md#新增工具步骤).
+More can be added later: npm, Scoop, WeGame, etc. Just add a JSON file following [Adding a tool](SKILL.md#新增工具步骤).
 
 ## Directory layout
 
@@ -105,6 +108,7 @@ src/
 
 ## Documentation
 
+- [Extension usage guide](docs/usage.md) (installing and using this as the A File Manager extension `awam.tool-runtime`; in Chinese)
 - [Data format spec](docs/format.md)
 - [Architecture](docs/architecture.md)
 - [MCP protocol conformance comparison](docs/mcp-conformance.md)

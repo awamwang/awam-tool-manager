@@ -22,7 +22,7 @@ pip install -r requirements.txt
 ```bash
 cd src
 python server.py                  # 默认 stdio
-python server.py --transport http # 单实例常驻 HTTP（127.0.0.1:8766/mcp）
+python server.py --transport http # 单实例常驻 HTTP（127.0.0.1:18778/mcp）
 ```
 
 HTTP 模式默认只监听回环地址，并要求 Bearer token：
@@ -60,7 +60,7 @@ Streamable HTTP（字段名以客户端为准）：
 {
   "mcpServers": {
     "awam-tool-manager": {
-      "url": "http://127.0.0.1:8766/mcp",
+      "url": "http://127.0.0.1:18778/mcp",
       "headers": {
         "Authorization": "Bearer <http-token>"
       }
@@ -78,8 +78,11 @@ Streamable HTTP（字段名以客户端为准）：
 | `winget-mcp` | mcp | WinGet 官方 MCP：查询/安装升级包（安装受破坏性门禁） |
 | `quicker` | launcher | Quicker 启动器：列出/搜索/执行动作 |
 | `utools` | launcher | uTools 启动器：解析插件 asar 列出功能，`utools://` 协议唤起（fire-and-forget） |
+| `steam` | launcher | Steam 游戏平台：以本机库清单为准列出/搜索已装游戏，按 appid 启动 |
+| `powertoys` | app | Microsoft PowerToys 桌面增强套件（FancyZones、PowerToys Run 等，按本机 settings.json 的 enabled 段实测可见模块） |
+| `system-powershell` | app | Windows 自带 PowerShell 命令行外壳（托管工具库的最小可见且可启动样例） |
 
-后续可接入：Steam、npm、Scoop、WeGame、PowerToys 等，
+后续可接入：npm、Scoop、WeGame 等，
 按 [新增工具步骤](SKILL.md#新增工具步骤) 添加 JSON 即可。
 
 ## 目录结构
@@ -105,6 +108,7 @@ src/
 
 ## 文档
 
+- [扩展使用指南](docs/usage.md)（作为 A File Manager 扩展 `awam.tool-runtime` 的安装与使用）
 - [数据格式规范](docs/format.md)
 - [架构说明](docs/architecture.md)
 - [MCP 协议一致性对比](docs/mcp-conformance.md)
