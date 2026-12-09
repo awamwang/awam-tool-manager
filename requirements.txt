@@ -1,3 +1,4 @@
+# -*- coding: utf-8 -*-
 # awam-tool-manager 依赖
 #
 # mcp 2.x（ADR 0022：AFM 作为集成方，从各仓源码 in-tree 构建、跨仓统一运行时）。
